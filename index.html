@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agentic Skills — AIwithSakthivel</title>
-  <meta name="description" content="Live demo of agentic coding skills: frontend-skill, sci-experiment, concept-tutor, and repo-concept-explainer by AIwithSakthivel. Works with any AI coding assistant.">
+  <meta name="description" content="Live demo of agentic coding skills: frontend-skill, experiment-notebook, concept-tutor, and repo-concept-explainer by AIwithSakthivel. Works with any AI coding assistant.">
   <style>
     :root {
       --sidebar-bg: #1c1917;
@@ -148,7 +148,7 @@
     }
 
     .icon-frontend  { background: #1a3558; }
-    .icon-science   { background: #0f3a28; }
+    .icon-notebook  { background: #0f3a28; }
     .icon-tutor     { background: #2d1a58; }
     .icon-repo      { background: #3a1a1a; }
     .icon-pycomment { background: #26380e; }
@@ -846,11 +846,11 @@
       <span class="skill-arrow">›</span>
     </div>
 
-    <div class="skill-item" id="sb-science" onclick="selectSkill('science')">
-      <div class="skill-icon icon-science">🔬</div>
+    <div class="skill-item" id="sb-notebook" onclick="selectSkill('notebook')">
+      <div class="skill-icon icon-notebook">📓</div>
       <div class="skill-meta">
-        <div class="skill-name">sci-experiment</div>
-        <div class="skill-desc">Scientific experiments</div>
+        <div class="skill-name">experiment-notebook</div>
+        <div class="skill-desc">Readable experiment notebooks</div>
       </div>
       <span class="skill-arrow">›</span>
     </div>
@@ -932,7 +932,7 @@
     <p>Click a skill in the sidebar to watch your AI assistant handle a real-world engineering request using that skill.</p>
     <div class="pill-row">
       <div class="pill" onclick="selectSkill('frontend')">⚡ frontend-skill</div>
-      <div class="pill" onclick="selectSkill('science')">🔬 sci-experiment</div>
+      <div class="pill" onclick="selectSkill('notebook')">📓 experiment-notebook</div>
       <div class="pill" onclick="selectSkill('tutor')">🎓 concept-tutor</div>
       <div class="pill" onclick="selectSkill('repo')">🗂 repo-concept-explainer</div>
       <div class="pill" onclick="selectSkill('pycomment')">📝 python-comment-helper</div>
@@ -988,17 +988,17 @@ const SKILLS = {
     response: buildFrontendResponse(),
     panelContent: buildFrontendPanel(),
   },
-  science: {
-    label: 'sci-experiment',
-    icon: '🔬',
-    iconClass: 'icon-science',
-    tagline: 'Scientific experiment structure — hypothesis, analysis, reproducibility, research documentation',
-    description: 'Guides data scientists through designing and running reproducible experiments: hypothesis-first structure, config management, notebook/src separation, baselines, result artefacts, and research briefs.',
-    tags: ['Python', 'Data Science', 'Reproducibility', 'Hypothesis Testing', 'EDA', 'Model Evaluation', 'Notebooks', 'Research'],
-    invoke: '$sci-experiment',
-    userMsg: 'Set up a reproducible experiment to test whether adding interaction features improves churn prediction on our Q2 dataset.',
-    response: buildScienceResponse(),
-    panelContent: buildSciencePanel(),
+  notebook: {
+    label: 'experiment-notebook',
+    icon: '📓',
+    iconClass: 'icon-notebook',
+    tagline: 'Readable experiment notebooks — narrative flow of input, prompt, model output, and decisions',
+    description: 'Structures experiment work so the .ipynb reads top-to-bottom as a narrative: input, prompt, model/tool call, raw output, interpretation, decision. Implementation detail — parsers, formatters, client wrappers — moves into companion .py files.',
+    tags: ['Jupyter Notebooks', 'Inspectability', 'Prompt Engineering', 'Trajectories', 'Minimal Abstraction', 'DataFrames', 'Reproducible Review'],
+    invoke: '$experiment-notebook',
+    userMsg: 'Turn this messy prototyping script into a notebook I can actually review — I need to see each prompt, the raw model response, and why we kept or rejected each candidate.',
+    response: buildNotebookResponse(),
+    panelContent: buildNotebookPanel(),
   },
   tutor: {
     label: 'concept-tutor',
@@ -1197,54 +1197,34 @@ function buildFrontendResponse() {
   </div>`;
 }
 
-function buildScienceResponse() {
+function buildNotebookResponse() {
   return `<div class="rt">
-    <div class="skill-active-badge">🔬 sci-experiment active</div>
-    <p>Setting up a reproducible experiment. I'll scaffold the structure, write the research brief, and separate config from code before any analysis runs.</p>
-    <h3>📁 Experiment structure</h3>
+    <div class="skill-active-badge">📓 experiment-notebook active</div>
+    <p>Working in experiment mode. I'll keep the narrative — inputs, prompts, raw output, and decisions — visible in the notebook, and move implementation detail into a helper module.</p>
+    <h3>📁 Output structure</h3>
     <div class="file-tree">
-      <span class="ft-dir">experiment/churn_interaction_features/</span>
-      <span class="ft-indent"><span class="ft-file">README.md</span> <span style="color:#6c6762">← hypothesis + findings</span></span>
-      <span class="ft-indent"><span class="ft-dir">notebooks/</span></span>
-      <span class="ft-indent" style="padding-left:32px"><span class="ft-file">01_explore.ipynb</span></span>
-      <span class="ft-indent" style="padding-left:32px"><span class="ft-file">02_analysis.ipynb</span></span>
-      <span class="ft-indent"><span class="ft-dir">src/</span></span>
-      <span class="ft-indent" style="padding-left:32px"><span class="ft-file">data_loader.py</span></span>
-      <span class="ft-indent" style="padding-left:32px"><span class="ft-file">transforms.py</span></span>
-      <span class="ft-indent" style="padding-left:32px"><span class="ft-file">metrics.py</span></span>
-      <span class="ft-indent"><span class="ft-dir">configs/</span></span>
-      <span class="ft-indent" style="padding-left:32px"><span class="ft-file">experiment.yaml</span> <span style="color:#6c6762">← seed, params, paths</span></span>
-      <span class="ft-indent"><span class="ft-dir">data/raw/</span> &nbsp;<span class="ft-dir">data/processed/</span></span>
-      <span class="ft-indent"><span class="ft-dir">results/figures/</span> &nbsp;<span class="ft-dir">results/tables/</span></span>
-      <span class="ft-indent"><span class="ft-file">environment.yml</span></span>
+      <span class="ft-file">experiment.ipynb</span> <span style="color:#6c6762">← the readable narrative</span>
+      <span class="ft-file">experiment_helpers.py</span> <span style="color:#6c6762">← parsing, formatting, client wrappers</span>
+      <span class="ft-dir">common/</span> <span style="color:#6c6762">← existing reusable utilities</span>
     </div>
-    <h3>📝 Research brief (README.md — written first)</h3>
+    <h3>🔁 Notebook flow</h3>
     <div class="steps">
-      <div class="step"><div class="step-n">Q</div><div><strong>Question:</strong> Do pairwise interaction features between recency, frequency, and spend improve churn AUC on Q2 data?</div></div>
-      <div class="step"><div class="step-n">H</div><div><strong>Hypothesis:</strong> Interaction terms will capture non-linear relationships missed by individual features — expected +2–4% AUC lift</div></div>
-      <div class="step"><div class="step-n">B</div><div><strong>Baseline:</strong> Logistic regression on raw features — Q1 AUC 0.74 on validation split</div></div>
-      <div class="step"><div class="step-n">✓</div><div><strong>Success criterion:</strong> AUC ≥ 0.76 on held-out validation with no increase in false-negative rate</div></div>
+      <div class="step"><div class="step-n">1</div><div><strong>Input</strong> — the candidate rows being evaluated</div></div>
+      <div class="step"><div class="step-n">2</div><div><strong>Prompt / algorithm step</strong> — kept inline, printed in full</div></div>
+      <div class="step"><div class="step-n">3</div><div><strong>Model / tool call</strong> — raw response printed, not swallowed</div></div>
+      <div class="step"><div class="step-n">4</div><div><strong>Interpretation</strong> — parsed result, shown as a DataFrame</div></div>
+      <div class="step"><div class="step-n">5</div><div><strong>Feedback / decision</strong> — kept or rejected, and why</div></div>
     </div>
-    <h3>📋 Logged on every run</h3>
-    <ul>
-      <li><span class="check">✓</span> Experiment name + full config snapshot</li>
-      <li><span class="check">✓</span> Data source, version, and row counts per split</li>
-      <li><span class="check">✓</span> Stage timestamps: load → preprocess → train → evaluate</li>
-      <li><span class="check">✓</span> Metric per split (AUC, precision, recall) vs baseline</li>
-      <li><span class="check">✓</span> Random seed, library versions, any skipped samples</li>
-    </ul>
-    <pre><code><span class="cm"># configs/experiment.yaml</span>
-<span class="nb">experiment</span>: churn_interaction_features
-<span class="nb">seed</span>: 42
-<span class="nb">data</span>:
-  <span class="nb">source</span>: <span class="str">data/raw/q2_customers.parquet</span>
-  <span class="nb">val_split</span>: 0.2
-<span class="nb">features</span>:
-  <span class="nb">use_interactions</span>: <span class="kw">true</span>
-  <span class="nb">interaction_pairs</span>: [[<span class="str">recency</span>, <span class="str">frequency</span>], [<span class="str">frequency</span>, <span class="str">spend</span>]]
-<span class="nb">model</span>:
-  <span class="nb">type</span>: logistic_regression
-  <span class="nb">C</span>: 1.0</code></pre>
+    <h3>📓 In the notebook cell</h3>
+    <pre><code><span class="nb">prompt</span> = build_prompt(input_data)
+<span class="kw">print</span>(<span class="nb">prompt</span>)
+
+<span class="nb">raw_response</span> = model.complete(<span class="nb">prompt</span>)
+<span class="kw">print</span>(<span class="nb">raw_response</span>)
+
+<span class="nb">result</span> = parse_response(<span class="nb">raw_response</span>)
+<span class="nb">result</span></code></pre>
+    <p style="margin-top:10px"><code>build_prompt()</code> and <code>parse_response()</code> live in <code>experiment_helpers.py</code> — the prompt, response, and result stay visible here because they're what you need to inspect.</p>
   </div>`;
 }
 
@@ -1289,54 +1269,50 @@ function buildFrontendPanel() {
     </div>`;
 }
 
-function buildSciencePanel() {
+function buildNotebookPanel() {
   return `
     <div class="panel-section">
       <h4>Description</h4>
-      <p>Guides data scientists through designing and running reproducible scientific experiments — from hypothesis to findings. Structures EDA, analysis, model evaluation, and ablation studies with configs, notebooks, testable src modules, and a research brief.</p>
+      <p>Structures experiment work so the .ipynb reads top-to-bottom like a research narrative — input, prompt, model/tool call, raw output, interpretation, decision — while implementation detail (parsing, formatting, client wrappers, boilerplate) moves into companion .py files.</p>
     </div>
     <div class="panel-section">
       <h4>Capabilities</h4>
       <div class="tag-list">
-        <span class="tag">Hypothesis-first structure</span>
-        <span class="tag">Reproducibility</span>
-        <span class="tag">Config management</span>
-        <span class="tag">EDA & analysis</span>
-        <span class="tag">Model evaluation</span>
-        <span class="tag">Baseline comparison</span>
-        <span class="tag">Jupyter notebooks</span>
-        <span class="tag">Research documentation</span>
+        <span class="tag">Notebook narrative</span>
+        <span class="tag">Inspectability</span>
+        <span class="tag">Prompt visibility</span>
+        <span class="tag">Trajectory preservation</span>
+        <span class="tag">Minimal abstraction</span>
+        <span class="tag">DataFrames / JSON displays</span>
+        <span class="tag">Reuse of existing utilities</span>
+        <span class="tag">No unnecessary engineering</span>
       </div>
     </div>
     <div class="panel-section">
       <h4>Default layout</h4>
       <div class="invoke-box" style="line-height:1.9">
-        experiment/&lt;name&gt;/<br>
-        &nbsp;&nbsp;README.md &nbsp;&nbsp;<span class="invoke-comment"># research brief</span><br>
-        &nbsp;&nbsp;notebooks/ &nbsp;&nbsp;src/ &nbsp;&nbsp;tests/<br>
-        &nbsp;&nbsp;configs/experiment.yaml<br>
-        &nbsp;&nbsp;data/raw/ &nbsp;&nbsp;data/processed/<br>
-        &nbsp;&nbsp;results/figures/ &nbsp;&nbsp;results/tables/<br>
-        &nbsp;&nbsp;environment.yml
+        experiment.ipynb<br>
+        experiment_helpers.py<br>
+        common/ &nbsp;&nbsp;<span class="invoke-comment"># existing reusable utilities</span>
       </div>
     </div>
     <div class="panel-section">
       <h4>Invoke</h4>
       <div class="invoke-box">
         <span class="invoke-comment"># In any AI coding assistant prompt:</span><br>
-        $sci-experiment Set up an experiment to test<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hypothesis X on dataset Y<br><br>
-        $sci-experiment Extract this notebook into<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a reproducible experiment
+        $experiment-notebook Turn this prototyping<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;script into a readable notebook<br><br>
+        $experiment-notebook Move the parsing and<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;client code out of this notebook
       </div>
     </div>
     <div class="panel-section">
       <h4>Typical requests</h4>
       <ul style="font-size:13.5px;color:var(--text-secondary);padding-left:18px;line-height:1.7">
-        <li>Set up an experiment to test a specific hypothesis on a dataset</li>
-        <li>Add baseline comparison and metric logging to a training script</li>
-        <li>Extract a research notebook into testable src/ modules</li>
-        <li>Package an analysis so a colleague can reproduce it from scratch</li>
+        <li>Turn a messy prototyping script into a readable experiment notebook</li>
+        <li>Extract helper or boilerplate code out of a notebook into a .py module</li>
+        <li>Preserve intermediate reasoning, candidates, and feedback across a multi-step run</li>
+        <li>Review why an experiment took a given direction, step by step</li>
       </ul>
     </div>`;
 }

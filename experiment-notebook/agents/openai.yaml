@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Notebook"
+  short_description: "Readable, inspectable experiment notebooks"
+  default_prompt: "Use $experiment-notebook to turn this experiment work into a readable .ipynb — inputs, prompts, model/tool responses, reasoning, and decisions visible in the notebook, with implementation detail moved into companion .py files."

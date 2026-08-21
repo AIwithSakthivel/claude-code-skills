@@ -20,7 +20,7 @@ pinned: false
 | Skill | What it does | Invoke |
 |-------|-------------|--------|
 | [frontend-skill](./frontend-skill/SKILL.md) | Frontend specialist — React, Vue, Angular, accessibility, responsive UI, performance, component testing | `$frontend-skill` |
-| [sci-experiment](./sci-experiment/SKILL.md) | Scientific experiment structure — hypothesis-first, reproducible, with configs, notebooks, src modules, baselines, and research documentation | `$sci-experiment` |
+| [experiment-notebook](./experiment-notebook/SKILL.md) | Readable, inspectable experiment notebooks — narrative flow of input, prompt, model/tool response, interpretation, and decision, with implementation detail moved into companion `.py` files | `$experiment-notebook` |
 | [concept-tutor](./concept-tutor/SKILL.md) | Research-grounded science tutor — intuition to formalism, readable formula cards, derivations, paper references, enterprise tradeoffs, and self-assessment for data scientists and ML practitioners | `$concept-tutor` |
 | [repo-concept-explainer](./repo-concept-explainer/SKILL.md) | Repository-grounded concept explainer — traces implementation, data, tests, and architecture to explain what a concept means inside a specific codebase, with formulas, standalone examples, and design context | `$repo-concept-explainer` |
 | [python-comment-helper](./python-comment-helper/SKILL.md) | Shipping-quality Python documentation pass — Google-style module, class, and function docstrings, useful inline comments, noise removal, and anti-invention discipline for code review | `$python-comment-helper` |
@@ -53,7 +53,7 @@ git clone https://github.com/AIwithSakthivel/agentic-skills.git
 
 ```bash
 cp -r agentic-skills/frontend-skill           ~/.your-assistant/skills/
-cp -r agentic-skills/sci-experiment           ~/.your-assistant/skills/
+cp -r agentic-skills/experiment-notebook      ~/.your-assistant/skills/
 cp -r agentic-skills/concept-tutor            ~/.your-assistant/skills/
 cp -r agentic-skills/repo-concept-explainer   ~/.your-assistant/skills/
 cp -r agentic-skills/python-comment-helper    ~/.your-assistant/skills/
@@ -63,7 +63,7 @@ cp -r agentic-skills/python-comment-helper    ~/.your-assistant/skills/
 
 ```bash
 $frontend-skill           Build a modal dialog with focus trap and keyboard dismiss
-$sci-experiment           Set up an experiment to test whether feature X improves AUC on this dataset
+$experiment-notebook      Turn this prototyping script into a readable, inspectable experiment notebook
 $concept-tutor            Teach me attention mechanisms
 $repo-concept-explainer   Explain how embedding similarity is computed in this repo
 $python-comment-helper    Add Google-style docstrings and prepare this module for code review
@@ -88,20 +88,20 @@ Guides modern frontend implementation with maintainable structure, predictable b
 
 ---
 
-### `sci-experiment`
+### `experiment-notebook`
 
-Guides data scientists through designing and running reproducible scientific experiments — from hypothesis to findings.
+Structures experiment work so the `.ipynb` reads top-to-bottom like a research narrative, while implementation detail moves into companion `.py` files.
 
 **Covers:**
-- Hypothesis-first structure: question, method, baseline, success criterion, findings
-- Experiment layout: `notebooks/`, `src/`, `configs/`, `data/raw`, `results/`, `environment.yml`
-- Config management — all parameters (seeds, hyperparameters, paths) in `configs/`, never hardcoded
-- Notebook / src separation — explore in notebooks, extract stable logic to `src/`
-- Reproducibility checklist — seed pinning, environment lock, deterministic data processing
-- Research brief (`README.md`) as the primary deliverable
-- LLM-backed experiment support via `configs/prompts/` and a provider interface
+- Notebook flow: input → prompt/algorithm step → model/tool/computation → raw output → interpretation → feedback/decision → next step
+- Non-essential implementation detail (parsers, formatters, client wrappers, boilerplate) moved to `.py` files, not left in the notebook
+- Important prompts, raw responses, and decision logic kept visible even when helpers are hidden
+- Multi-step trajectories preserved — candidates, intermediate representations, retained/rejected alternatives
+- Inspectable displays — DataFrames, structured JSON, concise printed outputs, small comparison tables
+- Minimal abstractions — no production architecture, service layers, or unrelated refactors unless requested
+- Primary principle: inspectability over compactness
 
-**Invoke:** `$sci-experiment <your request>`
+**Invoke:** `$experiment-notebook <your request>`
 
 ---
 
@@ -187,14 +187,9 @@ agentic-skills/
 ├── frontend-skill/
 │   ├── SKILL.md
 │   └── agents/openai.yaml
-├── sci-experiment/
+├── experiment-notebook/
 │   ├── SKILL.md
-│   ├── agents/openai.yaml
-│   └── references/
-│       ├── experiment-pattern.md
-│       ├── research-docs.md
-│       ├── validation-pattern.md
-│       └── llm-experiment-pattern.md
+│   └── agents/openai.yaml
 ├── concept-tutor/
 │   ├── SKILL.md
 │   └── agents/openai.yaml
